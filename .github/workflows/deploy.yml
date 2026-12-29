@@ -17,6 +17,8 @@ jobs:
 
     steps:
       - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Debug OIDC claims
         uses: actions/github-script@v7
         with:
@@ -31,7 +33,6 @@ jobs:
               audience: payload.aud,
               subject: payload.sub
             }, null, 2));
-        uses: actions/checkout@v4
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
