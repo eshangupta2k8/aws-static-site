@@ -247,30 +247,36 @@
         <div class="projects-list" id="projects-list">
           <article class="project-item">
             <p class="project-meta">Cloud &amp; CI/CD · Personal project</p>
-            <h3 class="project-title">Automated S3 deployment with GitHub Actions</h3>
+            <h3 class="project-title">Automated Static Website Hosting and CI/CD Pipeline</h3>
             <p class="project-description">
-              This site deploys itself. Whenever I push a change to GitHub, an Actions
-              workflow syncs the updated files straight to Amazon S3. I configured AWS
-              OIDC so GitHub can assume an IAM role directly instead of storing
-              permanent access keys in the repo.
+              This site runs on one integrated workflow from editing to deployment. I
+              edit website files in the existing repository using Google Antigravity,
+              review the diff, and approve commits and pushes through Git and GitHub.
+              Every push to main triggers GitHub Actions, which authenticates with AWS
+              using IAM OIDC (no permanent access keys) and deploys the updated site to
+              the existing Amazon S3 bucket.
             </p>
 
             <div class="pipeline">
               <p class="pipeline-label">How it runs</p>
               <ol class="pipeline-steps">
-                <li class="pipeline-step">Push to GitHub</li>
+                <li class="pipeline-step">Antigravity</li>
+                <li class="pipeline-step">Review &amp; push</li>
                 <li class="pipeline-step">GitHub Actions</li>
-                <li class="pipeline-step">IAM role (OIDC)</li>
+                <li class="pipeline-step">AWS IAM (OIDC)</li>
                 <li class="pipeline-step">Amazon S3</li>
               </ol>
             </div>
 
             <ul class="project-highlights">
-              <li>Changes pushed to the main branch go live on S3 automatically.</li>
-              <li>Uses short-lived OIDC credentials instead of long-lived access keys.</li>
+              <li>Website files are edited in the existing repository using Google Antigravity.</li>
+              <li>I review each change and approve commits and pushes through Git and GitHub.</li>
+              <li>Pushes to the main branch trigger the GitHub Actions CI/CD workflow.</li>
+              <li>GitHub Actions authenticates with AWS via IAM OIDC instead of permanent access keys.</li>
+              <li>The updated site is deployed to the existing Amazon S3 bucket.</li>
             </ul>
 
-            <p class="project-stack">Amazon S3 · GitHub Actions · AWS IAM · OIDC · Git</p>
+            <p class="project-stack">Google Antigravity · Git · GitHub · GitHub Actions · AWS IAM (OIDC) · Amazon S3</p>
 
             <div class="project-links">
               <a

@@ -10,26 +10,31 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "aws-s3-oidc-cicd",
-      title: "Automated S3 deployment with GitHub Actions",
+      title: "Automated Static Website Hosting and CI/CD Pipeline",
       category: "Cloud & CI/CD",
       status: "Personal project",
       description:
-        "This site deploys itself. Whenever I push a change to GitHub, an Actions workflow syncs the updated files straight to Amazon S3. I configured AWS OIDC so GitHub can assume an IAM role directly instead of storing permanent access keys in the repo.",
+        "This site runs on one integrated workflow from editing to deployment. I edit website files in the existing repository using Google Antigravity, review the diff, and approve commits and pushes through Git and GitHub. Every push to main triggers GitHub Actions, which authenticates with AWS using IAM OIDC (no permanent access keys) and deploys the updated site to the existing Amazon S3 bucket.",
       technologies: [
-        "Amazon S3",
+        "Google Antigravity",
+        "Git",
+        "GitHub",
         "GitHub Actions",
-        "AWS IAM",
-        "OIDC",
-        "Git"
+        "AWS IAM (OIDC)",
+        "Amazon S3"
       ],
       highlights: [
-        "Changes pushed to the main branch go live on S3 automatically.",
-        "Uses short-lived OIDC credentials instead of long-lived access keys."
+        "Website files are edited in the existing repository using Google Antigravity.",
+        "I review each change and approve commits and pushes through Git and GitHub.",
+        "Pushes to the main branch trigger the GitHub Actions CI/CD workflow.",
+        "GitHub Actions authenticates with AWS via IAM OIDC instead of permanent access keys.",
+        "The updated site is deployed to the existing Amazon S3 bucket."
       ],
       flow: [
-        { name: "Push to GitHub" },
+        { name: "Antigravity" },
+        { name: "Review & push" },
         { name: "GitHub Actions" },
-        { name: "IAM role (OIDC)" },
+        { name: "AWS IAM (OIDC)" },
         { name: "Amazon S3" }
       ],
       repoUrl: "https://github.com/eshangupta2k8/aws-static-site",
