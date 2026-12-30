@@ -2,36 +2,557 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Cloud Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Eshan Gupta — Student developer exploring AWS, cloud computing, automation and machine learning.">
+<title>Eshan Gupta | Developer Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080d19;
+  --card: #111b2d;
+  --text: #f2f5ff;
+  --muted: #9ba9c0;
+  --blue: #6ca8ff;
+  --cyan: #60e1d8;
+  --border: rgba(255,255,255,.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,25,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font: 700 25px 'Space Grotesk';
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--cyan); }
+
+.hero {
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+  padding: 90px 0;
+}
+
+.tagline {
+  color: var(--cyan);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: 700 clamp(45px, 6vw, 76px)/1.08 'Space Grotesk';
+  margin: 22px 0;
+  letter-spacing: -3px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 550px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, #477fe0, #399eaa);
+  font-weight: 700;
+  font-size: 14px;
+  transition: .25s;
+  display: inline-block;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.terminal {
+  background: linear-gradient(145deg, #17243b, #0d1525);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 20px 70px #0005;
+}
+
+.terminal-dots { margin-bottom: 25px; }
+
+.terminal-dots span {
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #64748b;
+  margin-right: 6px;
+}
+
+.terminal pre {
+  white-space: pre-wrap;
+  color: var(--cyan);
+  font: 14px/2 monospace;
+}
+
+.terminal pre b { color: var(--blue); }
+
+section { padding: 85px 0; }
+
+.section-label {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+h2 {
+  font: 700 38px 'Space Grotesk';
+  margin: 10px 0 35px;
+  letter-spacing: -1px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 28px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: rgba(96,225,216,.4);
+  transform: translateY(-3px);
+}
+
+.card p { color: var(--muted); margin-top: 12px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--cyan);
+  font: 700 22px 'Space Grotesk';
+}
+
+.stat span { color: var(--muted); font-size: 13px; }
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.architecture {
+  background: #0b1424;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+}
+
+.architecture div {
+  background: #152640;
+  border: 1px solid #31527d;
+  padding: 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  margin: 8px auto;
+  max-width: 270px;
+}
+
+.architecture small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.architecture .arrow { color: var(--cyan); }
+
+.project h3 {
+  font: 700 24px 'Space Grotesk';
+}
+
+.project p { color: var(--muted); margin-top: 14px; }
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.skill-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.skill h3 { font: 600 19px 'Space Grotesk'; }
+
+.skill p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+.learning {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact {
+  text-align: center;
+  background: linear-gradient(130deg, #13243c, #102c36);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 55px 25px;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 15px auto 25px;
+  max-width: 550px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media(max-width: 750px) {
+  .hero, .about-grid, .project, .learning {
+    grid-template-columns: 1fr;
+  }
+  .hero { padding: 70px 0; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .nav-links { gap: 12px; font-size: 12px; }
+  h1 { font-size: 48px; }
+}
+
+@media(max-width: 450px) {
+  .skills { grid-template-columns: 1fr; }
+  .nav-links a:nth-child(2) { display: none; }
+}
+</style>
 </head>
+
 <body>
 
-    <nav>
-        <h2>MyCloudPortfolio</h2>
-        <a href="#about">About</a>
-    </nav>
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">Eshan<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
 
-    <section class="hero">
-        <h1>Hello, I'm a Cloud Enthusiast.</h1>
-        <p>Exploring AWS, Linux, Cloud Computing and DevOps.</p>
-        <a href="#about" class="btn">Explore More</a>
-    </section>
+<main class="container">
 
-    <section id="about">
-        <h2>About This Project</h2>
-        <p>
-            This website is hosted on AWS using Amazon S3
-            and CloudFront. Its deployment is automated
-            using GitHub Actions and OIDC authentication.
-        </p>
-    </section>
+<section class="hero" id="home">
+  <div>
+    <div class="tagline">Student Developer · Cloud Enthusiast</div>
+    <h1>Building things.<br>Learning <span class="gradient">everything.</span></h1>
+    <p>
+      Hey, I'm Eshan Gupta, a first-year B.Tech student interested in
+      cloud computing, DevOps and machine learning.
+      I enjoy experimenting with technology and turning what I learn
+      into real-world projects.
+    </p>
+    <div class="buttons">
+      <a class="btn" href="#projects">Explore my work ↗</a>
+      <a class="btn btn-outline" href="#contact">Let's connect</a>
+    </div>
+  </div>
 
-    <footer>
-        <p>Built with AWS | Automated with GitHub Actions</p>
-    </footer>
-<p>Deployed automatically using GitHub Actions!</p>
+  <div class="terminal">
+    <div class="terminal-dots">
+      <span></span><span></span><span></span>
+    </div>
+    <pre>
+<b>const</b> eshan = {
+  education: "B.Tech",
+  interests: [
+    "Cloud Computing",
+    "DevOps",
+    "Machine Learning"
+  ],
+  currentlyLearning: [
+    "AWS",
+    "Linux",
+    "Automation"
+  ],
+  mindset: "Learn by building"
+};
+
+<span style="color:#60e1d8">// Always exploring...</span>
+    </pre>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">01 / ABOUT ME</div>
+  <h2>A little about myself.</h2>
+
+  <div class="about-grid">
+    <div class="card">
+      <h3>Curious by nature. Builder by choice.</h3>
+      <p>
+        I'm currently pursuing B.Tech and exploring the world of
+        technology beyond the classroom. My interests revolve around
+        cloud infrastructure, automation, Linux and machine learning.
+      </p>
+      <p>
+        I believe in learning through practical experience.
+        Whether it's configuring AWS services or experimenting with
+        a new technology, I enjoy understanding how things work
+        behind the scenes.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="card stat">
+        <strong>AWS</strong>
+        <span>Cloud fundamentals</span>
+      </div>
+      <div class="card stat">
+        <strong>Linux</strong>
+        <span>Systems & commands</span>
+      </div>
+      <div class="card stat">
+        <strong>DevOps</strong>
+        <span>Automation</span>
+      </div>
+      <div class="card stat">
+        <strong>ML</strong>
+        <span>Currently exploring</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">02 / FEATURED PROJECT</div>
+  <h2>Things I've built.</h2>
+
+  <div class="card project">
+    <div class="architecture">
+      <div>GitHub Repository<small>Push to main branch</small></div>
+      <div class="arrow">↓</div>
+      <div>GitHub Actions + OIDC<small>Secure AWS authentication</small></div>
+      <div class="arrow">↓</div>
+      <div>Amazon S3<small>Automated deployment</small></div>
+      <div class="arrow">↓</div>
+      <div>Live Website<small>Static website hosting</small></div>
+    </div>
+
+    <div>
+      <div class="section-label">AWS · CI/CD</div>
+      <h3>Automated Static Website Hosting</h3>
+      <p>
+        Built an automated deployment pipeline using Amazon S3,
+        GitHub Actions and OpenID Connect (OIDC).
+        Every push to the main branch triggers a workflow that
+        securely authenticates with AWS and deploys website files
+        to S3 without storing permanent AWS access keys in GitHub.
+      </p>
+      <p>
+        This project helped me understand IAM roles, identity
+        federation, cloud storage and CI/CD workflows.
+      </p>
+      <div class="buttons">
+        <a class="btn"
+           href="https://github.com/eshangupta2k8/aws-static-site"
+           target="_blank" rel="noopener">
+          View on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">03 / TECHNOLOGIES</div>
+  <h2>My current toolkit.</h2>
+
+  <div class="skills">
+    <div class="card skill">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud Computing</h3>
+      <p>AWS fundamentals, S3, IAM, cloud infrastructure and security basics.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="skill-icon">⚙️</div>
+      <h3>DevOps & Linux</h3>
+      <p>Git, GitHub Actions, Linux, command-line tools and automation.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="skill-icon">💻</div>
+      <h3>Development</h3>
+      <p>HTML, CSS, JavaScript and Python fundamentals.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="skill-icon">🤖</div>
+      <h3>Machine Learning</h3>
+      <p>Exploring machine learning concepts and foundational models.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="skill-icon">🔐</div>
+      <h3>Cloud Security</h3>
+      <p>IAM permissions, OIDC and secure authentication practices.</p>
+    </div>
+
+    <div class="card skill">
+      <div class="skill-icon">🚀</div>
+      <h3>Continuous Learning</h3>
+      <p>Experimenting, building projects and learning new technologies.</p>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="section-label">04 / LEARNING JOURNEY</div>
+  <h2>Milestones so far.</h2>
+
+  <div class="learning">
+    <div class="card">
+      <h3>☁️ AWS Certified Cloud Practitioner</h3>
+      <p>Completed AWS foundational certification, covering cloud concepts, services, security and billing.</p>
+    </div>
+
+    <div class="card">
+      <h3>🐧 Linux World</h3>
+      <p>Explored Linux and cloud computing through structured learning and practical exposure.</p>
+    </div>
+
+    <div class="card">
+      <h3>🛠️ Hands-on AWS Project</h3>
+      <p>Built an automated static website deployment pipeline using S3, IAM, OIDC and GitHub Actions.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Machine Learning</h3>
+      <p>Currently expanding my knowledge of machine learning and its practical applications.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <div class="section-label">05 / CONTACT</div>
+    <h2>Let's build something interesting.</h2>
+    <p>
+      Always open to connecting with people who enjoy technology,
+      cloud computing, learning and building cool projects.
+    </p>
+
+    <div class="buttons" style="justify-content:center">
+      <a class="btn" href="mailto:eshangupta2008@gmail.com">
+        Email me ↗
+      </a>
+
+      <a class="btn btn-outline"
+         href="https://www.linkedin.com/in/eshan-gupta-61a57740b"
+         target="_blank" rel="noopener">
+        LinkedIn ↗
+      </a>
+
+      <a class="btn btn-outline"
+         href="https://github.com/eshangupta2k8"
+         target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Eshan Gupta · Built with curiosity and a lot of learning.
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
 </body>
 </html>
