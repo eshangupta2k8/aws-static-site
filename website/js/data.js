@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Portfolio Content Data — Eshan Gupta
-   Update projects, journey entries, and certifications here without touching
-   HTML markup. Only add real work and earned credentials.
+   Portfolio Data — Eshan Gupta
+   Update projects, timeline entries, and certifications here without editing
+   HTML markup.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -10,40 +10,39 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "aws-s3-oidc-cicd",
-      title: "Automated Static Website Hosting and CI/CD Pipeline",
+      title: "Automated S3 deployment with GitHub Actions",
       category: "Cloud & CI/CD",
-      status: "Completed · Personal Project",
+      status: "Personal project",
       description:
-        "Built an automated deployment pipeline that deploys website updates to Amazon S3 whenever changes are pushed to GitHub. Used AWS OIDC for secure authentication without storing permanent AWS access keys.",
+        "This site deploys itself. Whenever I push a change to GitHub, an Actions workflow syncs the updated files straight to Amazon S3. I configured AWS OIDC so GitHub can assume an IAM role directly instead of storing permanent access keys in the repo.",
       technologies: [
         "Amazon S3",
         "GitHub Actions",
         "AWS IAM",
         "OIDC",
-        "Git and GitHub"
+        "Git"
       ],
       highlights: [
-        "Deploys static website updates to Amazon S3 automatically on every push.",
-        "Uses federated IAM role assumption via OpenID Connect (OIDC) from GitHub Actions.",
-        "Avoids long-lived AWS access keys in repository secrets."
+        "Changes pushed to the main branch go live on S3 automatically.",
+        "Uses short-lived OIDC credentials instead of long-lived access keys."
       ],
       flow: [
-        { step: "01", name: "GitHub Push", detail: "Code change pushed" },
-        { step: "02", name: "GitHub Actions", detail: "Workflow triggered" },
-        { step: "03", name: "AWS IAM (OIDC)", detail: "Keyless role auth" },
-        { step: "04", name: "Amazon S3", detail: "Static site updated" }
+        { name: "Push to GitHub" },
+        { name: "GitHub Actions" },
+        { name: "IAM role (OIDC)" },
+        { name: "Amazon S3" }
       ],
       repoUrl: "https://github.com/eshangupta2k8/aws-static-site",
       liveUrl: ""
     }
 
-    /* Example template for your next project:
+    /* Template for your next project:
     ,{
       id: "project-slug",
       title: "Project Title",
       category: "Linux & DevOps",
-      status: "In Progress",
-      description: "Short, factual description of what you built and why.",
+      status: "In progress",
+      description: "What you built and what you learned.",
       technologies: ["Tool 1", "Tool 2"],
       highlights: ["Key technical detail."],
       flow: [],
@@ -59,20 +58,19 @@ window.PORTFOLIO_DATA = {
       title: "B.Tech, First Year",
       organization: "JECRC Foundation",
       detail:
-        "Developing core computer science and engineering fundamentals alongside self-directed study in cloud, Linux, DevOps, and machine learning."
+        "Working through CS fundamentals alongside self-study in cloud computing, Linux, DevOps, and machine learning."
     },
     {
-      period: "Milestone",
-      title: "First Automated Cloud Deployment",
-      organization: "Independent Project",
+      period: "Project",
+      title: "First automated AWS deployment",
+      organization: "Self-directed",
       detail:
-        "Completed an end-to-end static hosting pipeline on AWS using keyless OIDC authentication (see Featured Projects above)."
+        "Set up the S3 and GitHub Actions pipeline with keyless OIDC auth that hosts this site."
     }
   ],
 
-  // Leave empty until certifications are completed.
   certifications: [
-    /* Example template:
+    /* Example:
     {
       name: "Certification Name",
       issuer: "Issuing Organization",

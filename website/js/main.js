@@ -12,7 +12,6 @@
     showUpcomingProjectSlot: false
   };
 
-  /* Helper: concise element builder (always uses textContent for safety) */
   function el(tag, options, children) {
     const node = document.createElement(tag);
     if (options) {
@@ -32,7 +31,7 @@
     return node;
   }
 
-  /* 1. Theme Toggle (Default: dark) */
+  /* 1. Theme Toggle (Default: dark warm charcoal) */
   function initTheme() {
     const root = document.documentElement;
     const toggleBtn = document.getElementById("theme-toggle");
@@ -41,7 +40,7 @@
     function applyTheme(theme, persist) {
       root.setAttribute("data-theme", theme);
       if (themeMeta) {
-        themeMeta.setAttribute("content", theme === "light" ? "#f6f8fb" : "#0b1018");
+        themeMeta.setAttribute("content", theme === "light" ? "#f6f3ed" : "#161513");
       }
       if (toggleBtn) {
         const nextLabel =
@@ -112,71 +111,67 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 720 && panel.classList.contains("is-open")) {
+      if (window.innerWidth > 680 && panel.classList.contains("is-open")) {
         setOpen(false);
       }
     });
   }
 
   /* 3. Projects Rendering & Category Filtering */
-  function renderProjectCard(project) {
-    const card = el("article", { className: "project-card" });
+  function renderProjectItem(project) {
+    const item = el("article", { className: "project-item" });
 
-    const metaRow = el("div", { className: "project-meta-row" }, [
-      el("span", { className: "project-category", text: project.category }),
-      el("span", { className: "project-status", text: project.status })
-    ]);
-    card.appendChild(metaRow);
+    const metaParts = [project.category, project.status].filter(Boolean);
+    if (metaParts.length > 0) {
+      item.appendChild(
+        el("p", { className: "project-meta", text: metaParts.join(" · ") })
+      );
+    }
 
-    card.appendChild(el("h3", { className: "project-title", text: project.title }));
-    card.appendChild(
+    item.appendChild(el("h3", { className: "project-title", text: project.title }));
+    item.appendChild(
       el("p", { className: "project-description", text: project.description })
     );
 
     if (Array.isArray(project.flow) && project.flow.length > 0) {
-      const flowList = el("ol", { className: "flow-diagram" });
-      project.flow.forEach((item) => {
+      const flowList = el("ol", { className: "pipeline-steps" });
+      project.flow.forEach((step) => {
         flowList.appendChild(
-          el("li", { className: "flow-step" }, [
-            el("span", { className: "flow-step-num", text: item.step }),
-            el("span", { className: "flow-step-name", text: item.name }),
-            el("span", { className: "flow-step-detail", text: item.detail })
-          ])
+          el("li", { className: "pipeline-step", text: step.name })
         );
       });
 
-      card.appendChild(
-        el("div", { className: "architecture-box" }, [
-          el("p", { className: "architecture-label", text: "Deployment Flow" }),
+      item.appendChild(
+        el("div", { className: "pipeline" }, [
+          el("p", { className: "pipeline-label", text: "How it runs" }),
           flowList
         ])
       );
     }
 
     if (Array.isArray(project.highlights) && project.highlights.length > 0) {
-      const highlightList = el("ul", { className: "project-highlights" });
+      const list = el("ul", { className: "project-highlights" });
       project.highlights.forEach((point) => {
-        highlightList.appendChild(el("li", { text: point }));
+        list.appendChild(el("li", { text: point }));
       });
-      card.appendChild(highlightList);
+      item.appendChild(list);
     }
 
-    const techList = el("ul", {
-      className: "skill-items",
-      attrs: { "aria-label": "Technologies used" }
-    });
-    (project.technologies || []).forEach((tech) => {
-      techList.appendChild(el("li", { className: "tag", text: tech }));
-    });
+    if (Array.isArray(project.technologies) && project.technologies.length > 0) {
+      item.appendChild(
+        el("p", {
+          className: "project-stack",
+          text: project.technologies.join(" · ")
+        })
+      );
+    }
 
     const linksWrap = el("div", { className: "project-links" });
     if (project.repoUrl) {
       linksWrap.appendChild(
         el("a", {
-          className: project.liveUrl
-            ? "btn btn-secondary btn-sm"
-            : "btn btn-primary btn-sm",
-          text: "View Source Code",
+          className: "inline-link",
+          text: "Source code on GitHub",
           attrs: {
             href: project.repoUrl,
             target: "_blank",
@@ -188,8 +183,8 @@
     if (project.liveUrl) {
       linksWrap.appendChild(
         el("a", {
-          className: "btn btn-primary btn-sm",
-          text: "Live Website",
+          className: "inline-link",
+          text: "Live site",
           attrs: {
             href: project.liveUrl,
             target: "_blank",
@@ -198,36 +193,11 @@
         })
       );
     }
-    if (!project.repoUrl && !project.liveUrl) {
-      linksWrap.appendChild(
-        el("span", {
-          className: "placeholder-text",
-          text: "Repository & live links coming soon"
-        })
-      );
+    if (linksWrap.childNodes.length > 0) {
+      item.appendChild(linksWrap);
     }
 
-    card.appendChild(
-      el("div", { className: "project-footer" }, [techList, linksWrap])
-    );
-
-    return card;
-  }
-
-  function renderUpcomingSlot() {
-    return el("div", { className: "project-placeholder" }, [
-      el("div", null, [
-        el("p", {
-          className: "project-placeholder-title",
-          text: "Upcoming Projects"
-        }),
-        el("p", {
-          className: "project-placeholder-desc",
-          text: "More projects in Linux, DevOps, cloud computing, and machine learning will be added here as they are completed."
-        })
-      ]),
-      el("span", { className: "status-label", text: "In progress" })
-    ]);
+    return item;
   }
 
   function initProjects() {
@@ -250,15 +220,19 @@
           : projects.filter((p) => p.category === activeCategory);
 
       visible.forEach((project) => {
-        listEl.appendChild(renderProjectCard(project));
+        listEl.appendChild(renderProjectItem(project));
       });
 
       if (data.showUpcomingProjectSlot && activeCategory === "All") {
-        listEl.appendChild(renderUpcomingSlot());
+        listEl.appendChild(
+          el("p", {
+            className: "projects-more",
+            text: "More projects in Linux, DevOps, and machine learning will show up here as I finish them."
+          })
+        );
       }
     }
 
-    /* Show filter controls once there are multiple categories */
     if (filterEl) {
       filterEl.innerHTML = "";
       if (categories.length > 1) {
@@ -292,7 +266,7 @@
     renderList();
   }
 
-  /* 4. Learning Journey & Certifications */
+  /* 4. Timeline & Certifications */
   function initJourney() {
     const timelineEl = document.getElementById("journey-timeline");
     if (timelineEl && Array.isArray(data.journey) && data.journey.length > 0) {
@@ -301,9 +275,11 @@
         timelineEl.appendChild(
           el("li", { className: "timeline-item" }, [
             el("p", { className: "timeline-period", text: entry.period }),
-            el("h3", { className: "timeline-title", text: entry.title }),
-            el("p", { className: "timeline-org", text: entry.organization }),
-            el("p", { className: "timeline-detail", text: entry.detail })
+            el("div", null, [
+              el("h3", { className: "timeline-title", text: entry.title }),
+              el("p", { className: "timeline-org", text: entry.organization }),
+              el("p", { className: "timeline-detail", text: entry.detail })
+            ])
           ])
         );
       });
@@ -311,7 +287,7 @@
 
     const certsEl = document.getElementById("certifications-list");
     if (certsEl && Array.isArray(data.certifications) && data.certifications.length > 0) {
-      certsEl.className = "focus-list";
+      certsEl.className = "cert-list";
       certsEl.innerHTML = "";
       data.certifications.forEach((cert) => {
         const body = el("div", null, [
@@ -324,8 +300,8 @@
         if (cert.credentialUrl) {
           body.appendChild(
             el("a", {
-              className: "text-link-accent mono contact-action",
-              text: "Verify credential →",
+              className: "inline-link",
+              text: "Verify credential",
               attrs: {
                 href: cert.credentialUrl,
                 target: "_blank",
@@ -334,7 +310,7 @@
             })
           );
         }
-        certsEl.appendChild(el("div", { className: "cert-item" }, [body]));
+        certsEl.appendChild(body);
       });
     }
   }
@@ -362,7 +338,7 @@
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(email);
-          showStatus("Copied email address to clipboard.");
+          showStatus("Copied to clipboard.");
           return;
         }
       } catch (err) {
@@ -380,11 +356,11 @@
         const copied = document.execCommand("copy");
         showStatus(
           copied
-            ? "Copied email address to clipboard."
-            : "Could not copy automatically — please use " + email
+            ? "Copied to clipboard."
+            : "Could not copy automatically. Email: " + email
         );
       } catch (err) {
-        showStatus("Could not copy automatically — please use " + email);
+        showStatus("Could not copy automatically. Email: " + email);
       } finally {
         document.body.removeChild(helper);
       }
