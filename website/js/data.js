@@ -14,29 +14,44 @@ window.PORTFOLIO_DATA = {
       category: "Cloud & CI/CD",
       status: "Personal project",
       description:
-        "This site runs on one integrated workflow from editing to deployment. I edit website files in the existing repository using Google Antigravity, review the diff, and approve commits and pushes through Git and GitHub. Every push to main triggers GitHub Actions, which authenticates with AWS using IAM OIDC (no permanent access keys) and deploys the updated site to the existing Amazon S3 bucket.",
+        "One integrated project covering development, version control, automated deployment, and static hosting for this portfolio. Google Antigravity assists with editing files inside the existing repository, while I review every change and approve commits and pushes. Git and GitHub manage version control, GitHub Actions runs the CI/CD deployment workflow using AWS IAM OIDC authentication (without permanent access keys), and Amazon S3 hosts the live site.",
       technologies: [
         "Google Antigravity",
         "Git",
         "GitHub",
         "GitHub Actions",
-        "AWS IAM (OIDC)",
+        "AWS IAM OIDC",
         "Amazon S3"
       ],
       highlights: [
-        "Website files are edited in the existing repository using Google Antigravity.",
-        "I review each change and approve commits and pushes through Git and GitHub.",
-        "Pushes to the main branch trigger the GitHub Actions CI/CD workflow.",
-        "GitHub Actions authenticates with AWS via IAM OIDC instead of permanent access keys.",
-        "The updated site is deployed to the existing Amazon S3 bucket."
+        "Google Antigravity helps edit and improve the website directly inside the existing repository.",
+        "I review the changes and explicitly approve commits and pushes.",
+        "GitHub stores the source code and version history.",
+        "GitHub Actions automatically starts the deployment workflow on pushes to the main branch.",
+        "AWS IAM OIDC provides secure authentication without storing permanent AWS access keys.",
+        "The updated website is deployed to the existing Amazon S3 bucket."
       ],
+      roles:
+        "Antigravity assists with development. Git and GitHub manage version control. GitHub Actions handles automated deployment. Amazon S3 hosts the website.",
       flow: [
-        { name: "Antigravity" },
-        { name: "Review & push" },
+        { name: "Google Antigravity" },
+        { name: "Git" },
+        { name: "GitHub" },
         { name: "GitHub Actions" },
-        { name: "AWS IAM (OIDC)" },
+        { name: "AWS IAM OIDC" },
         { name: "Amazon S3" }
       ],
+      futureEnhancements: {
+        title: "Amazon CloudFront (Planned)",
+        items: [
+          "HTTPS delivery.",
+          "CDN-based content caching.",
+          "Improved global content delivery.",
+          "Secure access to the S3 origin."
+        ],
+        note:
+          "Not implemented yet while my AWS account is awaiting verification. The website does not currently serve over HTTPS."
+      },
       repoUrl: "https://github.com/eshangupta2k8/aws-static-site",
       liveUrl: ""
     }

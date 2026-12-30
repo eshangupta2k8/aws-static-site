@@ -31,7 +31,7 @@
     return node;
   }
 
-  /* 1. Theme Toggle (Default: dark warm charcoal) */
+  /* 1. Theme Toggle (Default: dark navy) */
   function initTheme() {
     const root = document.documentElement;
     const toggleBtn = document.getElementById("theme-toggle");
@@ -40,7 +40,7 @@
     function applyTheme(theme, persist) {
       root.setAttribute("data-theme", theme);
       if (themeMeta) {
-        themeMeta.setAttribute("content", theme === "light" ? "#f6f3ed" : "#161513");
+        themeMeta.setAttribute("content", theme === "light" ? "#f6f8fb" : "#0b1018");
       }
       if (toggleBtn) {
         const nextLabel =
@@ -155,6 +155,29 @@
         list.appendChild(el("li", { text: point }));
       });
       item.appendChild(list);
+    }
+
+    if (project.roles) {
+      item.appendChild(
+        el("p", { className: "project-roles", text: project.roles })
+      );
+    }
+
+    if (project.futureEnhancements) {
+      const enh = project.futureEnhancements;
+      const enhList = el("ul", { className: "enhancement-list" });
+      (enh.items || []).forEach((point) => {
+        enhList.appendChild(el("li", { text: point }));
+      });
+
+      item.appendChild(
+        el("div", { className: "project-enhancements" }, [
+          el("h4", { className: "enhancements-heading", text: "Future Enhancements" }),
+          el("p", { className: "enhancement-title", text: enh.title }),
+          enhList,
+          enh.note ? el("p", { className: "enhancement-note", text: enh.note }) : null
+        ])
+      );
     }
 
     if (Array.isArray(project.technologies) && project.technologies.length > 0) {

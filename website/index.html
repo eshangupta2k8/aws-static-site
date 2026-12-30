@@ -8,7 +8,7 @@
     name="description"
     content="Eshan Gupta is a first-year B.Tech student at JECRC Foundation learning AWS, cloud infrastructure, Linux, DevOps, and machine learning."
   />
-  <meta name="theme-color" content="#161513" />
+  <meta name="theme-color" content="#0b1018" />
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -194,41 +194,39 @@
 
     <section class="section" id="skills" aria-labelledby="skills-heading">
       <div class="container">
-        <h2 class="section-heading" id="skills-heading">What I've worked with</h2>
+        <h2 class="section-heading" id="skills-heading">Technical Skills</h2>
 
-        <dl class="skills-list">
-          <div class="skill-row">
-            <dt class="skill-label">Cloud &amp; Deployment</dt>
-            <dd class="skill-detail">
-              <span class="skill-items-text">Amazon S3, AWS IAM, OIDC, GitHub Actions</span>
-              <span class="skill-note">Used to host and auto-deploy this portfolio without static access keys.</span>
-            </dd>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">Programming Languages</h3>
+            <ul class="skill-group-list">
+              <li><span>Python</span><span class="skill-level">Beginner</span></li>
+              <li><span>C</span><span class="skill-level">Beginner</span></li>
+              <li><span>Java</span><span class="skill-level">Beginner</span></li>
+            </ul>
           </div>
 
-          <div class="skill-row">
-            <dt class="skill-label">Version Control</dt>
-            <dd class="skill-detail">
-              <span class="skill-items-text">Git, GitHub</span>
-              <span class="skill-note">Day-to-day workflow and triggering deployments on push.</span>
-            </dd>
+          <div class="skill-group">
+            <h3 class="skill-group-title">Frontend Development</h3>
+            <ul class="skill-group-list">
+              <li><span>HTML</span></li>
+              <li><span>CSS</span></li>
+              <li><span>JavaScript</span></li>
+            </ul>
           </div>
 
-          <div class="skill-row">
-            <dt class="skill-label">Web Basics</dt>
-            <dd class="skill-detail">
-              <span class="skill-items-text">HTML, CSS, JavaScript</span>
-              <span class="skill-note">Used for building static sites like this one.</span>
-            </dd>
+          <div class="skill-group">
+            <h3 class="skill-group-title">Cloud &amp; DevOps</h3>
+            <ul class="skill-group-list">
+              <li><span>Amazon Web Services (AWS)</span></li>
+              <li><span>Linux</span></li>
+              <li><span>Git</span></li>
+              <li><span>GitHub</span></li>
+              <li><span>GitHub Actions</span></li>
+              <li><span>AWS IAM and OIDC</span></li>
+            </ul>
           </div>
-
-          <div class="skill-row">
-            <dt class="skill-label">Learning right now</dt>
-            <dd class="skill-detail">
-              <span class="skill-items-text">Linux, DevOps, Cloud Computing, Machine Learning</span>
-              <span class="skill-note">Currently studying these and building small experiments along the way.</span>
-            </dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
 
@@ -249,34 +247,58 @@
             <p class="project-meta">Cloud &amp; CI/CD · Personal project</p>
             <h3 class="project-title">Automated Static Website Hosting and CI/CD Pipeline</h3>
             <p class="project-description">
-              This site runs on one integrated workflow from editing to deployment. I
-              edit website files in the existing repository using Google Antigravity,
-              review the diff, and approve commits and pushes through Git and GitHub.
-              Every push to main triggers GitHub Actions, which authenticates with AWS
-              using IAM OIDC (no permanent access keys) and deploys the updated site to
-              the existing Amazon S3 bucket.
+              One integrated project covering development, version control, automated
+              deployment, and static hosting for this portfolio. Google Antigravity
+              assists with editing files inside the existing repository, while I review
+              every change and approve commits and pushes. Git and GitHub manage
+              version control, GitHub Actions runs the CI/CD deployment workflow using
+              AWS IAM OIDC authentication (without permanent access keys), and Amazon
+              S3 hosts the live site.
             </p>
 
             <div class="pipeline">
               <p class="pipeline-label">How it runs</p>
               <ol class="pipeline-steps">
-                <li class="pipeline-step">Antigravity</li>
-                <li class="pipeline-step">Review &amp; push</li>
+                <li class="pipeline-step">Google Antigravity</li>
+                <li class="pipeline-step">Git</li>
+                <li class="pipeline-step">GitHub</li>
                 <li class="pipeline-step">GitHub Actions</li>
-                <li class="pipeline-step">AWS IAM (OIDC)</li>
+                <li class="pipeline-step">AWS IAM OIDC</li>
                 <li class="pipeline-step">Amazon S3</li>
               </ol>
             </div>
 
             <ul class="project-highlights">
-              <li>Website files are edited in the existing repository using Google Antigravity.</li>
-              <li>I review each change and approve commits and pushes through Git and GitHub.</li>
-              <li>Pushes to the main branch trigger the GitHub Actions CI/CD workflow.</li>
-              <li>GitHub Actions authenticates with AWS via IAM OIDC instead of permanent access keys.</li>
-              <li>The updated site is deployed to the existing Amazon S3 bucket.</li>
+              <li>Google Antigravity helps edit and improve the website directly inside the existing repository.</li>
+              <li>I review the changes and explicitly approve commits and pushes.</li>
+              <li>GitHub stores the source code and version history.</li>
+              <li>GitHub Actions automatically starts the deployment workflow on pushes to the main branch.</li>
+              <li>AWS IAM OIDC provides secure authentication without storing permanent AWS access keys.</li>
+              <li>The updated website is deployed to the existing Amazon S3 bucket.</li>
             </ul>
 
-            <p class="project-stack">Google Antigravity · Git · GitHub · GitHub Actions · AWS IAM (OIDC) · Amazon S3</p>
+            <p class="project-roles">
+              Antigravity assists with development. Git and GitHub manage version
+              control. GitHub Actions handles automated deployment. Amazon S3 hosts
+              the website.
+            </p>
+
+            <div class="project-enhancements">
+              <h4 class="enhancements-heading">Future Enhancements</h4>
+              <p class="enhancement-title">Amazon CloudFront (Planned)</p>
+              <ul class="enhancement-list">
+                <li>HTTPS delivery.</li>
+                <li>CDN-based content caching.</li>
+                <li>Improved global content delivery.</li>
+                <li>Secure access to the S3 origin.</li>
+              </ul>
+              <p class="enhancement-note">
+                Not implemented yet while my AWS account is awaiting verification. The
+                website does not currently serve over HTTPS.
+              </p>
+            </div>
+
+            <p class="project-stack">Google Antigravity · Git · GitHub · GitHub Actions · AWS IAM OIDC · Amazon S3</p>
 
             <div class="project-links">
               <a
