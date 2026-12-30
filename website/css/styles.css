@@ -307,11 +307,11 @@
   color: var(--text-primary);
 }
 
-/* Skills — balanced 3-column layout */
+/* Skills — balanced 2x2 grid */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-10);
 }
 
 .skill-group {
@@ -353,6 +353,12 @@
   font-size: 0.75rem;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.skill-group-note {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
 }
 
 /* Projects */
