@@ -90,13 +90,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   certifications: [
-    /* Example:
     {
-      name: "Certification Name",
-      issuer: "Issuing Organization",
-      date: "Month Year",
-      credentialUrl: "https://..."
+      name: "AWS Certified Cloud Practitioner",
+      issuer: "Amazon Web Services (AWS)",
+      date: "",
+      credentialUrl: "assets/docs/aws-cloud-practitioner-certificate.pdf"
     }
-    */
   ]
 };

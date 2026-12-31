@@ -313,18 +313,16 @@
       certsEl.className = "cert-list";
       certsEl.innerHTML = "";
       data.certifications.forEach((cert) => {
+        const meta = [cert.issuer, cert.date].filter(Boolean).join(" · ");
         const body = el("div", null, [
           el("p", { className: "timeline-title", text: cert.name }),
-          el("p", {
-            className: "timeline-detail",
-            text: `${cert.issuer} · ${cert.date}`
-          })
+          meta ? el("p", { className: "timeline-detail", text: meta }) : null
         ]);
         if (cert.credentialUrl) {
           body.appendChild(
             el("a", {
               className: "inline-link",
-              text: "Verify credential",
+              text: "View certificate",
               attrs: {
                 href: cert.credentialUrl,
                 target: "_blank",
